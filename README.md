@@ -18,7 +18,7 @@ Trellis 保留三阶段状态机、任务树、per-turn 断点注入、spec 注�
 **技能本身不在这个仓库里。** 它们仍从 mattpocock 上游安装，跟着上游更新。
 这里只有 Trellis 侧的改造：workflow 模板、agent 定义、以及把两套词汇接起来的说明文档。
 
-需要 Trellis **0.6.14 或更高**。
+需要 Trellis **0.6.17 或更高**。
 
 ---
 
@@ -30,7 +30,7 @@ Trellis 的解析器对平台名做模糊匹配（转小写、去 `-`/`_`/空格
 ```
 --platform codex     -> 正常     --platform cursor    -> 正常
 --platform gemini    -> 正常     --platform opencode  -> 正常
---platform claude    -> 正文被丢  --platform claude-code -> 正常
+--platform claude    -> 正常     --platform claude-code -> 正常
 ```
 
 所以**官方通道对任何平台都直接可用**：
@@ -367,7 +367,8 @@ python3 ./.trellis/scripts/get_context.py --mode phase --step 2.2 --platform cla
 #  -> 18 行（正常）
 ```
 
-截至 0.6.14 上游未修。本仓库分发的 `continue.md` 带的是修正值。
+上游在 0.6.17 修复了这个问题：解析器现在把 `claude` 也映射到 Claude Code，两种写法都能拿到 18 行。
+本仓库分发的 `continue.md` 仍写 `--platform claude-code`，它在修复前后的版本上都正确。
 
 ---
 
